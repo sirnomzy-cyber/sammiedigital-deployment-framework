@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SammieDigital Deployment Framework — Internal SOP & Onboarding Guide</title>
+<meta name="description" content="The official SammieDigital Deployment Framework: a repeatable, scalable process for taking client websites from discovery to launch and maintenance.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="SammieDigital Deployment Framework">
+<meta property="og:description" content="A repeatable, scalable SOP for taking client websites from discovery to launch and maintenance.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SammieDigital Deployment Framework">
+<meta name="twitter:description" content="A repeatable, scalable SOP for taking client websites from discovery to launch and maintenance.">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Mobile top bar -->
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="mark">SD</span>
+    Deployment Framework
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+    <span></span>
+  </button>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Section navigation">
+    <div class="sidebar__brand">
+      <span class="mark">SD</span>
+      <div>
+        <strong>SammieDigital</strong>
+        <span>Deployment Framework v1.0</span>
+      </div>
+    </div>
+    <nav>
+      <span class="group-label">Start Here</span>
+      <ul>
+        <li><a href="#overview"><span class="num">00</span>Overview</a></li>
+      </ul>
+      <span class="group-label">The 10 Phases</span>
+      <ul>
+        <li><a href="#phase-1"><span class="num">01</span>Client Onboarding</a></li>
+        <li><a href="#phase-2"><span class="num">02</span>Source Code</a></li>
+        <li><a href="#phase-3"><span class="num">03</span>GitHub</a></li>
+        <li><a href="#phase-4"><span class="num">04</span>Vercel</a></li>
+        <li><a href="#phase-5"><span class="num">05</span>Domain</a></li>
+        <li><a href="#phase-6"><span class="num">06</span>Email</a></li>
+        <li><a href="#phase-7"><span class="num">07</span>Testing Checklist</a></li>
+        <li><a href="#phase-8"><span class="num">08</span>Launch</a></li>
+        <li><a href="#phase-9"><span class="num">09</span>Handover</a></li>
+        <li><a href="#phase-10"><span class="num">10</span>Maintenance</a></li>
+      </ul>
+      <span class="group-label">Reference</span>
+      <ul>
+        <li><a href="#ownership"><span class="num">·</span>Ownership Model</a></li>
+        <li><a href="#tech-stack"><span class="num">·</span>Tech Stack</a></li>
+        <li><a href="#future-stack"><span class="num">·</span>Future Stack</a></li>
+        <li><a href="#workflow"><span class="num">·</span>Recommended SOP</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero__float f1"></span>
+      <span class="hero__float f2"></span>
+      <span class="hero__float f3"></span>
+      <span class="hero__float f4"></span>
+      <span class="hero__float f5"></span>
+      <div class="hero__inner">
+        <span class="eyebrow"><span class="dot"></span>Internal SOP · Version 1.0</span>
+        <h1>The <span class="grad">SammieDigital</span><br>Deployment Framework</h1>
+        <p class="hero__sub">One process. Every client. Every time.</p>
+        <p class="hero__intro">This is one of the most valuable systems SammieDigital can run on. The goal: every client project follows the same path from onboarding to delivery — so the agency can scale, delegate, and grow without reinventing the wheel on each build.</p>
+        <div class="hero__cta">
+          <a href="#overview" class="btn btn-primary">
+            View the pipeline
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#phase-1" class="btn btn-ghost">Start at Phase 1</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><strong>10</strong><span>Phases</span></div>
+          <div class="stat"><strong>20+</strong><span>Portfolio target</span></div>
+          <div class="stat"><strong>3</strong><span>Maintenance tiers</span></div>
+          <div class="stat"><strong>1</strong><span>Repeatable SOP</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="section__head reveal">
+        <span class="section__label">00 · Overview</span>
+        <h2>The full pipeline, end to end</h2>
+        <p class="section__desc">Every project — regardless of size — moves through the same sequence. This is the master pipeline every phase below expands on.</p>
+      </div>
+      <div class="pipeline reveal">
+        <div class="pipeline__inner">
+          <div class="pipeline__topbar">
+            <span></span><span></span><span></span>
+            <span class="pipeline__title">pipeline.yml — sammiedigital/deployment-framework</span>
+          </div>
+          <div class="pipeline__steps" id="pipelineSteps">
+            <div class="pipeline__step"><span class="pipeline__dot">01</span><span class="pipeline__label">Discovery</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">02</span><span class="pipeline__label">Proposal &amp; Contract</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">03</span><span class="pipeline__label">Client Pays Deposit</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">04</span><span class="pipeline__label">Assets Collection</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">05</span><span class="pipeline__label">Website Design</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">06</span><span class="pipeline__label">Website Development</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">07</span><span class="pipeline__label">GitHub Repository</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">08</span><span class="pipeline__label">Vercel Deployment</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">09</span><span class="pipeline__label">Domain Connection</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">10</span><span class="pipeline__label">Testing &amp; QA</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">11</span><span class="pipeline__label">Client Approval</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">12</span><span class="pipeline__label">Go Live</span></div>
+            <div class="pipeline__step"><span class="pipeline__dot">13</span><span class="pipeline__label">Maintenance</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section class="section" id="phase-1">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 01</span>
+        <h2>Client Onboarding</h2>
+        <p class="section__desc">Collect everything before writing a single line of code.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.7 0 3.29.47 4.65 1.28"/><path d="M21 5l-9 9"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">Required from client</span>
+              <h3>Assets Checklist</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase1-required">
+              <li class="check-item"><input type="checkbox" id="p1-1"><label for="p1-1">Logo</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-2"><label for="p1-2">Brand Colors</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-3"><label for="p1-3">Fonts (if any)</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-4"><label for="p1-4">Images</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-5"><label for="p1-5">Website Copy</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-6"><label for="p1-6">Social Media Links</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-7"><label for="p1-7">Contact Information</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-8"><label for="p1-8">Google Maps Address</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-9"><label for="p1-9">Email Address</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-10"><label for="p1-10">Domain Registrar</label></li>
+              <li class="check-item"><input type="checkbox" id="p1-11"><label for="p1-11">Hosting Details (if applicable)</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">Organization</span>
+              <h3>Create a client folder</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>Everything stays organized from day one.</p>
+            <div class="folder-tree">Client Name/
+├── Assets/
+├── Images/
+├── Logo/
+├── Copy/
+├── Contract/
+├── Invoice/
+└── Source Code/</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="section" id="phase-2">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 02</span>
+        <h2>Source Code</h2>
+        <p class="section__desc">Never build directly on Vercel. Always build locally.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">Local-first workflow</span>
+              <h3>Project structure example</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="folder-tree">Becky-Hirst/
+├── index.html
+├── about.html
+├── css/
+├── js/
+├── images/
+├── fonts/
+└── favicon/</div>
+            <div class="callout tip" style="margin-top:16px;">
+              <span class="callout-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.9V17h8v-2.1A7 7 0 0012 2z"/></svg>
+              </span>
+              <div><strong>Rule of thumb</strong>Build and preview locally first. Vercel is a deployment target, not a code editor.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="section" id="phase-3">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 03</span>
+        <h2>GitHub</h2>
+        <p class="section__desc">Every client gets their own repository.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">Repository naming</span>
+              <h3>Where each project lives</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="code-block">
+              <div class="code-block__bar">
+                <div class="code-block__dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-copy-target="cb-repo1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <pre id="cb-repo1"><span class="c-flow">github.com</span>/clientname/website</pre>
+            </div>
+            <p style="margin-top:14px;">or, for in-house builds:</p>
+            <div class="code-block" style="margin-top:10px;">
+              <div class="code-block__bar">
+                <div class="code-block__dots"><span></span><span></span><span></span></div>
+                <button class="copy-btn" data-copy-target="cb-repo2">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <pre id="cb-repo2"><span class="c-flow">github.com</span>/SammieDigital/client-name</pre>
+            </div>
+
+            <h4>Repository structure</h4>
+            <div class="folder-tree">Website/
+├── README.md
+├── LICENSE
+├── assets/
+├── css/
+├── js/
+├── images/
+└── index.html</div>
+
+            <h4>Commit frequently</h4>
+            <div class="check-list">
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span><label style="cursor:default;">Initial Project</label></div>
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span><label style="cursor:default;">Homepage Completed</label></div>
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span><label style="cursor:default;">Navigation Added</label></div>
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span><label style="cursor:default;">Services Section</label></div>
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span><label style="cursor:default;">SEO Improvements</label></div>
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span><label style="cursor:default;">Performance Optimization</label></div>
+              <div class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0;"></span><label style="cursor:default;">Final Version</label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section class="section" id="phase-4">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 04</span>
+        <h2>Vercel</h2>
+        <p class="section__desc">Deploy from GitHub. Never upload ZIP files if possible.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2z"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">Deployment path</span>
+              <h3>GitHub → Vercel → Production</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="stack-flow">
+              <div class="stack-flow__node">GitHub</div>
+              <div class="stack-flow__arrow">↓</div>
+              <div class="stack-flow__node">Vercel</div>
+              <div class="stack-flow__arrow">↓</div>
+              <div class="stack-flow__node">Production</div>
+            </div>
+            <h4>Advantages</h4>
+            <ul class="check-list">
+              <li class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0;"></span><label style="cursor:default;">Automatic deployment</label></li>
+              <li class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0;"></span><label style="cursor:default;">Automatic HTTPS</label></li>
+              <li class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0;"></span><label style="cursor:default;">Rollback</label></li>
+              <li class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0;"></span><label style="cursor:default;">Global CDN</label></li>
+              <li class="check-item" style="cursor:default;"><span style="width:6px;height:6px;border-radius:50%;background:var(--success);flex-shrink:0;"></span><label style="cursor:default;">Preview deployments</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 5 -->
+    <section class="section" id="phase-5">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 05</span>
+        <h2>Domain</h2>
+        <p class="section__desc">If the client already owns a domain, keep it there — don't transfer unnecessarily.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">example.com</span>
+              <h3>Simply point DNS</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <p>If the client owns <span class="mono" style="background:#F0F4FA;padding:2px 7px;border-radius:5px;">example.com</span>, keep it there. Don't transfer domains unnecessarily — simply point DNS.</p>
+            <div class="stack-flow" style="margin-top:20px;">
+              <div class="stack-flow__node">GoDaddy</div>
+              <div class="stack-flow__arrow">↓</div>
+              <div class="stack-flow__node">DNS</div>
+              <div class="stack-flow__arrow">↓</div>
+              <div class="stack-flow__node">Vercel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 6 -->
+    <section class="section" id="phase-6">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 06</span>
+        <h2>Email</h2>
+        <p class="section__desc">Many clients think email comes from Vercel. It doesn't — explain the distinction early.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <span class="card__eyebrow">Client education</span>
+              <h3>Hosting and email are independent</h3>
+            </div>
+          </div>
+          <div class="card__body">
+            <h4>Website hosting</h4>
+            <div class="stack-flow" style="max-width:200px;">
+              <div class="stack-flow__node">Vercel</div>
+            </div>
+            <h4>Email</h4>
+            <div class="stack-flow">
+              <div class="stack-flow__node">Domain</div>
+              <div class="stack-flow__arrow">↓</div>
+              <div class="stack-flow__node">GoDaddy</div>
+              <div class="stack-flow__arrow">↓</div>
+              <div class="stack-flow__node">Email</div>
+            </div>
+            <div class="callout tip" style="margin-top:20px;">
+              <span class="callout-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.9V17h8v-2.1A7 7 0 0012 2z"/></svg>
+              </span>
+              <div><strong>Set expectations early</strong>These are independent systems. Say so before the client asks.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 7 -->
+    <section class="section" id="phase-7">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 07</span>
+        <h2>Testing Checklist</h2>
+        <p class="section__desc">Run through every item before launch. Tick as you go.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Cross-browser</span><h3>Desktop</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase7-desktop">
+              <li class="check-item"><input type="checkbox" id="p7-1"><label for="p7-1">Chrome</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-2"><label for="p7-2">Edge</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-3"><label for="p7-3">Firefox</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-4"><label for="p7-4">Safari</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Real devices</span><h3>Mobile</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase7-mobile">
+              <li class="check-item"><input type="checkbox" id="p7-5"><label for="p7-5">iPhone</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-6"><label for="p7-6">Android</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Lighthouse audit</span><h3>Performance</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase7-perf">
+              <li class="check-item"><input type="checkbox" id="p7-7"><label for="p7-7">Lighthouse</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-8"><label for="p7-8">SEO</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-9"><label for="p7-9">Accessibility</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-10"><label for="p7-10">Best Practices</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Lead capture</span><h3>Forms</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase7-forms">
+              <li class="check-item"><input type="checkbox" id="p7-11"><label for="p7-11">Contact Form</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-12"><label for="p7-12">Thank You Page</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-13"><label for="p7-13">Spam Protection</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l1.93-1.93a5 5 0 00-7.07-7.07L10.5 5.5"/><path d="M14 11a5 5 0 00-7.07 0l-1.93 1.93a5 5 0 007.07 7.07L13.5 18.5"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Every touchpoint</span><h3>Links</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase7-links">
+              <li class="check-item"><input type="checkbox" id="p7-14"><label for="p7-14">Social Media</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-15"><label for="p7-15">Telephone</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-16"><label for="p7-16">Email</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-17"><label for="p7-17">WhatsApp</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-18"><label for="p7-18">Google Maps</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Media QA</span><h3>Images</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase7-images">
+              <li class="check-item"><input type="checkbox" id="p7-19"><label for="p7-19">No broken images</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-20"><label for="p7-20">Optimized</label></li>
+              <li class="check-item"><input type="checkbox" id="p7-21"><label for="p7-21">Lazy Loading</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 8 -->
+    <section class="section" id="phase-8">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 08</span>
+        <h2>Launch</h2>
+        <p class="section__desc">Final checklist before flipping the switch.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Go-live checklist</span><h3>Before launch</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase8-launch">
+              <li class="check-item"><input type="checkbox" id="p8-1"><label for="p8-1">Domain Connected</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-2"><label for="p8-2">HTTPS Active</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-3"><label for="p8-3">SEO Title</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-4"><label for="p8-4">Meta Description</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-5"><label for="p8-5">Favicon</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-6"><label for="p8-6">OG Image</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-7"><label for="p8-7">Analytics</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-8"><label for="p8-8">Search Console</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-9"><label for="p8-9">Sitemap</label></li>
+              <li class="check-item"><input type="checkbox" id="p8-10"><label for="p8-10">Robots.txt</label></li>
+            </ul>
+            <div class="callout tip" style="margin-top:18px;">
+              <span class="callout-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <div><strong>All boxes checked?</strong>Launch.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 9 -->
+    <section class="section" id="phase-9">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 09</span>
+        <h2>Handover</h2>
+        <p class="section__desc">Nothing is hidden. The client receives full access.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="card reveal">
+          <div class="card__head">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+            </div>
+            <div><span class="card__eyebrow">Full transparency</span><h3>Client receives</h3></div>
+          </div>
+          <div class="card__body">
+            <ul class="check-list" data-storage-key="phase9-handover">
+              <li class="check-item"><input type="checkbox" id="p9-1"><label for="p9-1">Website URL</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-2"><label for="p9-2">GitHub Repository</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-3"><label for="p9-3">Vercel Access</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-4"><label for="p9-4">Domain Access</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-5"><label for="p9-5">Google Analytics</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-6"><label for="p9-6">Search Console</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-7"><label for="p9-7">Brand Assets</label></li>
+              <li class="check-item"><input type="checkbox" id="p9-8"><label for="p9-8">Source Code</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 10 -->
+    <section class="section" id="phase-10">
+      <div class="section__head reveal">
+        <span class="section__label">Phase 10</span>
+        <h2>Maintenance</h2>
+        <p class="section__desc">Offer monthly maintenance. Recurring revenue can become a stable source of income.</p>
+      </div>
+      <div class="tier-grid">
+        <div class="tier-card bronze reveal">
+          <span class="tier-badge">Bronze</span>
+          <h3>Essential upkeep</h3>
+          <ul>
+            <li>Backups</li>
+            <li>Small text edits</li>
+          </ul>
+        </div>
+        <div class="tier-card silver reveal">
+          <span class="tier-badge">Silver</span>
+          <h3>Active content</h3>
+          <ul>
+            <li>Content updates</li>
+            <li>Blog uploads</li>
+            <li>Analytics report</li>
+          </ul>
+        </div>
+        <div class="tier-card gold reveal">
+          <span class="tier-badge">Gold</span>
+          <h3>Full partnership</h3>
+          <ul>
+            <li>Unlimited edits</li>
+            <li>New pages</li>
+            <li>SEO monitoring</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+      </div>
+      <p class="maintenance-note reveal" style="color:var(--text-muted); font-style:italic;">Recurring maintenance can become a stable source of income.</p>
+    </section>
+
+    <!-- OWNERSHIP MODEL -->
+    <section class="section" id="ownership">
+      <div class="section__head reveal">
+        <span class="section__label">Reference</span>
+        <h2>Ownership Model</h2>
+        <p class="section__desc">This is the part many freelancers get wrong. Clients own their specific project — SammieDigital retains the reusable assets and process.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-card client reveal">
+          <div class="compare-card__head">
+            <div class="compare-card__badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Client Owns</h3>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Domain</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>GitHub Repository</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Vercel Account</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Google Analytics</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Google Search Console</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Email Account</li>
+          </ul>
+        </div>
+        <div class="compare-card agency reveal">
+          <div class="compare-card__head">
+            <div class="compare-card__badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+            </div>
+            <h3>SammieDigital Owns</h3>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Design System</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Framework</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Components</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Templates</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Development Process</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Reusable Code Library</li>
+          </ul>
+        </div>
+        <p class="compare-note reveal">Notice the distinction: clients own their specific project, while SammieDigital retains ownership of the reusable assets and processes it creates.</p>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="section" id="tech-stack">
+      <div class="section__head reveal">
+        <span class="section__label">Reference</span>
+        <h2>Tech Stack</h2>
+        <p class="section__desc">For most brochure websites, this is the complete toolchain — no PHP required.</p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <h4>VS Code</h4>
+          <p>Primary code editor for all local development.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 012 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
+          <h4>Git</h4>
+          <p>Version control for every commit, every project.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+          <h4>GitHub</h4>
+          <p>Repository hosting, one per client project.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2z"/></svg></div>
+          <h4>Vercel</h4>
+          <p>Deployment, hosting, HTTPS, CDN — all automatic.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z"/></svg></div>
+          <h4>GoDaddy DNS</h4>
+          <p>Domain registration and DNS management.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h4>HTML / CSS / JS</h4>
+          <p>The core build stack for brochure websites.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h4>Formspree</h4>
+          <p>Form handling without a backend — a top pick.</p>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tech-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+          <h4>EmailJS</h4>
+          <p>Alternative form-to-email service, no PHP required.</p>
+        </div>
+      </div>
+
+      <div class="forms-note reveal">
+        <div class="callout tip">
+          <span class="callout-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.9V17h8v-2.1A7 7 0 0012 2z"/></svg>
+          </span>
+          <div><strong>Form handling options</strong>Formspree, Web3Forms, or EmailJS — pick one per project. No PHP required for any of them.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURE STACK -->
+    <section class="section" id="future-stack">
+      <div class="section__head reveal">
+        <span class="section__label">Reference</span>
+        <h2>Future Stack</h2>
+        <p class="section__desc">As SammieDigital grows, the stack expands — without changing the overall workflow.</p>
+      </div>
+      <div class="future-grid">
+        <div class="future-card reveal">
+          <h4>Static Websites</h4>
+          <ul>
+            <li>HTML / CSS / JavaScript</li>
+            <li>Vercel</li>
+          </ul>
+        </div>
+        <div class="future-card reveal">
+          <h4>WordPress Projects</h4>
+          <ul>
+            <li>WordPress</li>
+            <li>Managed WordPress or cPanel hosting</li>
+          </ul>
+        </div>
+        <div class="future-card reveal">
+          <h4>Web Applications</h4>
+          <ul>
+            <li>Next.js</li>
+            <li>Vercel</li>
+            <li>PostgreSQL or another managed database</li>
+            <li>Authentication service</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPLOYMENT FLOW -->
+    <section class="section" id="deployment-flow">
+      <div class="section__head reveal">
+        <span class="section__label">Reference</span>
+        <h2>Deployment Flow</h2>
+        <p class="section__desc">The shortest path from code to a live, secure website.</p>
+      </div>
+      <div class="flowchart reveal">
+        <div class="flow-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub</div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-node"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2z"/></svg>Vercel</div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z"/></svg>GoDaddy DNS</div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Live Website</div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW / TIMELINE -->
+    <section class="section" id="workflow">
+      <div class="section__head reveal">
+        <span class="section__label">Reference</span>
+        <h2>Recommended SOP</h2>
+        <p class="section__desc">Because the goal is 20+ portfolio websites and a full agency, this is the standard operating procedure — from first inquiry to recurring maintenance.</p>
+      </div>
+
+      <div class="timeline" id="workflowTimeline">
+        <div class="timeline__item">
+          <div class="timeline__node">1</div>
+          <div class="timeline__content"><h4>Client Inquiry</h4><p>First contact — the start of every engagement.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">2</div>
+          <div class="timeline__content"><h4>Proposal</h4><p>Scope, timeline, and pricing laid out clearly.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">3</div>
+          <div class="timeline__content"><h4>50% Deposit</h4><p>Work begins once the deposit clears.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">4</div>
+          <div class="timeline__content"><h4>Asset Collection</h4><p>Logo, copy, images, and access details gathered.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">5</div>
+          <div class="timeline__content"><h4>Design</h4><p>Visual direction defined before development starts.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">6</div>
+          <div class="timeline__content"><h4>Development (Local)</h4><p>Built locally, never directly on a live host.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">7</div>
+          <div class="timeline__content"><h4>Git Commit</h4><p>Progress tracked in small, meaningful commits.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">8</div>
+          <div class="timeline__content"><h4>GitHub</h4><p>Pushed to a dedicated client repository.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">9</div>
+          <div class="timeline__content"><h4>Vercel Deployment</h4><p>Automatic build and preview deployment.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">10</div>
+          <div class="timeline__content"><h4>Connect GoDaddy Domain</h4><p>DNS pointed at the new Vercel deployment.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">11</div>
+          <div class="timeline__content"><h4>Quality Assurance</h4><p>The full Phase 7 testing checklist, run in full.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">12</div>
+          <div class="timeline__content"><h4>Client Review</h4><p>Final walkthrough and sign-off with the client.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">13</div>
+          <div class="timeline__content"><h4>Final Payment</h4><p>Remaining balance collected before go-live.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">14</div>
+          <div class="timeline__content"><h4>Go Live</h4><p>The site goes public.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">15</div>
+          <div class="timeline__content"><h4>30-Day Support</h4><p>A short window of free fixes and adjustments.</p></div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__node">16</div>
+          <div class="timeline__content"><h4>Monthly Maintenance Plan</h4><p>Bronze, Silver, or Gold — ongoing, recurring revenue.</p></div>
+        </div>
+      </div>
+
+      <div class="reco-box reveal" style="margin-top:48px;">
+        <p>This workflow is scalable, professional, and aligns with modern web development practices. It also makes it much easier to onboard new developers in the future because <strong>every project follows the same lifecycle.</strong></p>
+        <div class="reco-steps">
+          <span class="reco-step">Inquiry</span><span class="reco-arrow">→</span>
+          <span class="reco-step">Proposal</span><span class="reco-arrow">→</span>
+          <span class="reco-step">Deposit</span><span class="reco-arrow">→</span>
+          <span class="reco-step">Build</span><span class="reco-arrow">→</span>
+          <span class="reco-step">Deploy</span><span class="reco-arrow">→</span>
+          <span class="reco-step">QA</span><span class="reco-arrow">→</span>
+          <span class="reco-step">Go Live</span><span class="reco-arrow">→</span>
+          <span class="reco-step">Maintenance</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="mark">SD</span>
+        <div>
+          <strong>SammieDigital</strong>
+          <span>Deployment Framework — Internal SOP</span>
+        </div>
+      </div>
+      <span class="footer__version mono">v1.0.0</span>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> SammieDigital. All rights reserved.</span>
+      <span>Built for internal use — onboarding, delivery, and scale.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
