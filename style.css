@@ -395,12 +395,13 @@ main { min-width: 0; }
   border-radius: calc(var(--radius-lg) - 8px);
   padding: 28px 28px 8px;
 }
-.pipeline__topbar { display: flex; align-items: center; gap: 6px; padding-bottom: 20px; }
+.pipeline__topbar { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-bottom: 22px; }
 .pipeline__topbar span { width: 10px; height: 10px; border-radius: 50%; background: #2A3548; flex-shrink: 0; }
 .pipeline__title {
   font-family: 'JetBrains Mono', monospace;
-  color: #6B7C99;
-  font-size: 0.75rem;
+  color: #8DA0C2;
+  font-size: 0.78rem;
+  line-height: 1;
   margin-left: 8px;
   flex: 1;
   min-width: 0;
